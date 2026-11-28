@@ -11,7 +11,7 @@ import type { Key } from './en';
 
 const ar: Record<Key, string> = {
   ...commonAr, ...posAr, ...salesAr, ...productsAr, ...inventoryAr, ...customersAr, ...prescriptionsAr, ...suppliersAr, ...reportsAr,
-  'app.name': 'تطبيق سطح المكتب',
+  'app.name': 'ميدي بلس',
   'nav.dashboard': 'لوحة التحكم', 'nav.items': 'العناصر', 'nav.users': 'المستخدمون', 'nav.settings': 'الإعدادات',
   'common.search': 'بحث...', 'common.save': 'حفظ', 'common.cancel': 'إلغاء', 'common.delete': 'حذف',
   'common.edit': 'تعديل', 'common.add': 'إضافة', 'common.actions': 'إجراءات', 'common.status': 'الحالة',

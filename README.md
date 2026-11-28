@@ -1,43 +1,37 @@
-# Desktop App Template
+# MediPlus Pharmacy
 
-Offline-first Windows desktop app base: **Electron + React + Vite + TypeScript + better-sqlite3**.
-Click "Use this template" on GitHub (or fork) to start a new system.
+Offline desktop pharmacy system for Windows. Electron, React, TypeScript and a local SQLite database (better-sqlite3). No server or internet needed.
 
-## Included
-- Secure IPC: context isolation, sandboxed preload with channel allow-list, every call returns `{ok,data|error}`, session + role checks in the main process, CSP
-- SQLite with versioned migrations (`electron/db/migrations`), generic CRUD `Repository`, entity registry with per-role access (`electron/entities.ts`)
-- Backup (online `db.backup`) and validated restore with automatic safety copy
-- Auth with roles (admin / manager / user), scrypt hashes, login throttle, forced default-password change, user management page
-- i18n English + Arabic with RTL (`src/i18n`), light/dark/system theme from CSS tokens (`src/styles/tokens.css`)
-- UI kit (`src/ui`): sidebar layout, topbar (search, notifications, user menu), stat cards, data table (server-side search/sort/pagination), modal, form fields, donut/line/bar charts (SVG, no deps), badges, toasts
-- Export PDF / Excel (.xlsx) / CSV / JSON from any table or report via `<ExportButton getData=... />`; import JSON/CSV via `entity(name).import()`
-- Receipt printing (80mm) and HTML to PDF (`electron/print.ts`, `electron/receipt.ts`)
-- Settings page (language, theme, company/receipt info, backup/restore)
-- CI: lint, typecheck, tests, build. Release workflow builds the Windows NSIS installer and publishes a GitHub Release on `v*` tags.
+![POS](docs/screenshots/11-pos-cart.png)
 
-## Develop
+## Features
+- **POS**: product grid with category filter, search and barcode entry, cart with discount and tax, Cash / Card / Other payments, Complete Sale (F10), printable receipt.
+- **Sales**: history with filters, details, refunds.
+- **Products**: CRUD, categories, barcodes, prices, stock and expiry badges.
+- **Inventory**: stock levels, adjustments, expiry and low stock alerts.
+- **Customers**, **Prescriptions**, **Suppliers** with purchase orders.
+- **Reports**: sales and stock reports, export to PDF, Excel, CSV and JSON.
+- Users and roles (admin, manager, cashier), English and Arabic (RTL), light and dark themes, backup and restore, demo data loaded on first run.
+- Default login: `admin` / `admin123` (you must change the password on first sign-in).
+
+## Screenshots
+| | |
+|---|---|
+| ![Sales](docs/screenshots/02-sales.png) | ![Products](docs/screenshots/03-products.png) |
+| ![Inventory](docs/screenshots/04-inventory.png) | ![Customers](docs/screenshots/05-customers.png) |
+| ![Prescriptions](docs/screenshots/06-prescriptions.png) | ![Suppliers](docs/screenshots/07-suppliers.png) |
+| ![Reports](docs/screenshots/08-reports.png) | ![Settings](docs/screenshots/09-settings.png) |
+
+These are real captures of the running app (see `scripts/screenshots.cjs`).
+
+## Download
+Get `MediPlus-Setup-<version>.exe` from the [Releases page](../../releases/latest) and run it.
+
+## Build from source
+```bash
+npm ci
+npm run dev        # run in development
+npm test           # unit tests
+npm run dist       # build the Windows installer into release/
 ```
-npm install
-npm run dev        # Vite + Electron with hot reload for the UI
-npm run lint && npm run typecheck && npm test
-npm run dist       # builds the Windows installer into ./release (run on Windows)
-```
-Default login on a fresh database: `admin` / `admin123` (you must change it on first sign-in).
-Note: `npm install` rebuilds better-sqlite3 for Electron. To run the DB tests locally run `npm rebuild better-sqlite3` first (CI does this).
-
-## Make a new system from this template
-1. Rename in `package.json` (`name`, `productName`, `build.appId`) and `index.html` title; set `app.name` in `src/i18n/*`.
-2. Add tables as new migrations (`electron/db/migrations/00N_*.ts`, register in `migrations.ts`). Remove `002_example.ts`, the `items` entity, and the Items/Dashboard demo when you no longer need them.
-3. Register each table in `electron/entities.ts` (columns, searchable, validation, role access).
-4. Copy `src/pages/Items.tsx` for each CRUD screen; add routes in `src/App.tsx` and links in `NAV` (`src/ui/Layout.tsx`).
-5. Add strings to both `en.ts` and `ar.ts` (a test fails if keys differ).
-6. Add `build/icon.ico` (256x256) for a custom installer icon.
-7. Release: `git tag v1.0.0 && git push --tags`.
-
-## Layout
-```
-electron/   main process: db, migrations, repository, ipc, auth, backup, export, print
-shared/     types shared by main and renderer
-src/        React app: pages, ui kit, i18n, theme, auth
-tests/      vitest (db, csv/json/xlsx, receipt, i18n parity)
-```
+Pushing a tag like `v1.0.0` makes GitHub Actions build the installer and publish it to a release.

@@ -1,8 +1,8 @@
 {
-  "name": "desktop-app-template",
-  "productName": "Desktop App Template",
+  "name": "mediplus-pharmacy",
+  "productName": "MediPlus",
   "version": "0.1.0",
-  "description": "Offline-first desktop app template: Electron + React + Vite + TypeScript + SQLite",
+  "description": "MediPlus: offline pharmacy POS (Electron, React, SQLite)",
   "main": "dist-electron/electron/main.js",
   "author": "instinctai-dev",
   "license": "MIT",
@@ -45,8 +45,8 @@
     "wait-on": "^8.0.1"
   },
   "build": {
-    "appId": "dev.instinctai.desktopapp",
-    "productName": "Desktop App Template",
+    "appId": "dev.instinctai.mediplus",
+    "productName": "MediPlus",
     "directories": {
       "output": "release",
       "buildResources": "build"

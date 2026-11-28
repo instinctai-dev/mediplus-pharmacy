@@ -10,7 +10,7 @@ import { reportsEn } from './pages/reports.en';
 
 const en = {
   ...commonEn, ...posEn, ...salesEn, ...productsEn, ...inventoryEn, ...customersEn, ...prescriptionsEn, ...suppliersEn, ...reportsEn,
-  'app.name': 'Desktop App',
+  'app.name': 'MediPlus',
   'nav.dashboard': 'Dashboard', 'nav.items': 'Items', 'nav.users': 'Users', 'nav.settings': 'Settings',
   'common.search': 'Search...', 'common.save': 'Save', 'common.cancel': 'Cancel', 'common.delete': 'Delete',
   'common.edit': 'Edit', 'common.add': 'Add', 'common.actions': 'Actions', 'common.status': 'Status',

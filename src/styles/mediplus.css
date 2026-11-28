@@ -153,3 +153,10 @@ body { font-size: 13px; }
 .pos-extra { padding: 0 16px; display: flex; gap: 8px; margin-top: 6px; }
 .pos-extra .select { height: 34px; font-size: 12.5px; }
 @media (max-width: 1280px) { .pos { grid-template-columns: minmax(0, 1fr) 300px; } .pos-bottom { grid-template-columns: 1fr 1fr; } .scan-card { display: none; } }
+
+/* polish */
+.sidebar .nav { scrollbar-width: none; }
+.sidebar .nav::-webkit-scrollbar { display: none; }
+.pos-stats .stat .label, .pos-stats .stat .lbl { white-space: nowrap; font-size: 12px; }
+.pos-stats .stat > div { min-width: 0; }
+.cart select.select, .cart .select { height: 38px; line-height: 1.2; padding-top: 0; padding-bottom: 0; }
