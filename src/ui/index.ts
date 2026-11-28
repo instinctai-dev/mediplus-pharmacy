@@ -7,3 +7,5 @@ export * from './Layout';
 export * from './Modal';
 export * from './StatCard';
 export * from './Toast';
+export * from './Icon';
+export * from './ProductArt';

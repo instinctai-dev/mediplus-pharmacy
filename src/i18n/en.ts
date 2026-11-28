@@ -1,4 +1,15 @@
+import { commonEn } from './pages/common.en';
+import { posEn } from './pages/pos.en';
+import { salesEn } from './pages/sales.en';
+import { productsEn } from './pages/products.en';
+import { inventoryEn } from './pages/inventory.en';
+import { customersEn } from './pages/customers.en';
+import { prescriptionsEn } from './pages/prescriptions.en';
+import { suppliersEn } from './pages/suppliers.en';
+import { reportsEn } from './pages/reports.en';
+
 const en = {
+  ...commonEn, ...posEn, ...salesEn, ...productsEn, ...inventoryEn, ...customersEn, ...prescriptionsEn, ...suppliersEn, ...reportsEn,
   'app.name': 'Desktop App',
   'nav.dashboard': 'Dashboard', 'nav.items': 'Items', 'nav.users': 'Users', 'nav.settings': 'Settings',
   'common.search': 'Search...', 'common.save': 'Save', 'common.cancel': 'Cancel', 'common.delete': 'Delete',

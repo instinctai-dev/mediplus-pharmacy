@@ -1,6 +1,16 @@
+import { commonAr } from './pages/common.ar';
+import { posAr } from './pages/pos.ar';
+import { salesAr } from './pages/sales.ar';
+import { productsAr } from './pages/products.ar';
+import { inventoryAr } from './pages/inventory.ar';
+import { customersAr } from './pages/customers.ar';
+import { prescriptionsAr } from './pages/prescriptions.ar';
+import { suppliersAr } from './pages/suppliers.ar';
+import { reportsAr } from './pages/reports.ar';
 import type { Key } from './en';
 
 const ar: Record<Key, string> = {
+  ...commonAr, ...posAr, ...salesAr, ...productsAr, ...inventoryAr, ...customersAr, ...prescriptionsAr, ...suppliersAr, ...reportsAr,
   'app.name': 'تطبيق سطح المكتب',
   'nav.dashboard': 'لوحة التحكم', 'nav.items': 'العناصر', 'nav.users': 'المستخدمون', 'nav.settings': 'الإعدادات',
   'common.search': 'بحث...', 'common.save': 'حفظ', 'common.cancel': 'إلغاء', 'common.delete': 'حذف',
