@@ -98,8 +98,8 @@ export default function Suppliers() {
   const orderQuery = useRef<ListQuery>({});
   const orderOpen = newOrder !== null;
 
-  const supplierFilters = useMemo<NonNullable<ListQuery['filters']>>(() => (supplierFilter ? { active: supplierFilter } : {}), [supplierFilter]);
-  const orderFilters = useMemo<NonNullable<ListQuery['filters']>>(() => (orderStatus ? { status: orderStatus } : {}), [orderStatus]);
+  const supplierFilters = useMemo<Record<string, string | number | null>>(() => (supplierFilter ? { active: supplierFilter } : ({} as Record<string, string | number | null>)), [supplierFilter]);
+  const orderFilters = useMemo<Record<string, string | number | null>>(() => (orderStatus ? { status: orderStatus } : ({} as Record<string, string | number | null>)), [orderStatus]);
 
   useEffect(() => {
     if (!orderOpen) return;

@@ -1,4 +1,31 @@
 import type { inventoryEn } from './inventory.en';
 
 export const inventoryAr: Record<keyof typeof inventoryEn, string> = {
+  'inv.title': 'المخزون',
+  'inv.units': 'الوحدات في المخزون',
+  'inv.costValue': 'قيمة المخزون (بالتكلفة)',
+  'inv.retailValue': 'قيمة المخزون (بسعر البيع)',
+  'inv.lowOut': 'مخزون منخفض / نافد',
+  'inv.expiryRisk': 'منتهي الصلاحية / قارب على الانتهاء',
+  'inv.stockLevels': 'مستويات المخزون',
+  'inv.movements': 'حركات المخزون',
+  'inv.all': 'الكل',
+  'inv.reorderLevel': 'مستوى إعادة الطلب',
+  'inv.value': 'القيمة (بالتكلفة)',
+  'inv.type': 'النوع',
+  'inv.balance': 'الرصيد',
+  'inv.ref': 'المرجع',
+  'inv.adjust': 'تعديل',
+  'inv.currentStock': 'المخزون الحالي',
+  'inv.reason': 'السبب',
+  'inv.writeOff': 'شطب منتهي الصلاحية / تالف',
+  'inv.qtyChange': 'تغير الكمية (استخدم علامة ناقص للخصم)',
+  'inv.qtyInvalid': 'أدخل عددًا صحيحًا بخلاف 0',
+  'inv.allTypes': 'كل الأنواع',
+  'inv.t.sale': 'بيع',
+  'inv.t.refund': 'استرجاع',
+  'inv.t.purchase': 'شراء',
+  'inv.t.adjustment': 'تعديل',
+  'inv.t.expired': 'شطب',
+  'inv.t.initial': 'المخزون الافتتاحي'
 };

@@ -3,7 +3,7 @@
 const { app, BrowserWindow } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
-const out = process.argv.find((a, i) => i > 1 && !a.startsWith('-')) || path.join(process.cwd(), 'screenshots');
+const out = process.env.SHOT_OUT || path.join(process.cwd(), 'screenshots');
 fs.mkdirSync(out, { recursive: true });
 require('../dist-electron/electron/main.js');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
