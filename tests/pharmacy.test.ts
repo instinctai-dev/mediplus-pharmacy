@@ -1,5 +1,7 @@
 import Database from 'better-sqlite3';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('electron', () => ({ app: { getPath: () => '/tmp' }, ipcMain: { handle: () => undefined }, BrowserWindow: class {}, dialog: {}, shell: {} }));
 import { runMigrations } from '../electron/db/migrations';
 import { createPharmacy, channelName, ROLES_BY_KEY } from '../electron/pharmacy/ipc';
 import { seedDemo } from '../electron/pharmacy/seed';
